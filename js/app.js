@@ -5,13 +5,15 @@
  */
 (function (Volley) {
   const { SET_COUNT, MESSAGES } = Volley.config;
-  const { esc, byId, uid, today } = Volley.util;
+  const { el, esc, byId, uid, today } = Volley.util;
   const { findMatch, matchResult, checkScores } = Volley.domain;
-  const { load, save, isValidBackup, exportBackup, exportCsv } = Volley.storage;
+  const { load, save, exportBackup, exportCsv } = Volley.storage;
+  const { readBackupFile } = Volley.backup;
   const { notify, ask } = Volley.dialogs;
 
   const state = {
     db: null,
+    warnings: [],
     page: 'live',
     player: undefined,
     category: 0,
@@ -45,11 +47,15 @@
   function render() {
     if (state.page === 'live')
       syncPlayer();
-    const notice = state.saved
-      ? ''
-      : `<p class="notice">${esc(MESSAGES.storageUnavailable)}</p>`;
+    const messages = state.saved
+      ? state.warnings
+      : [...state.warnings, MESSAGES.storageUnavailable];
+    const notices = messages.map((message) => el.p(
+      { class: 'notice', role: 'alert' },
+      esc(message),
+    ));
     byId('nav').innerHTML = Volley.views.nav(state);
-    byId('main').innerHTML = notice + Volley.views[state.page](state);
+    byId('main').innerHTML = notices.join('') + Volley.views[state.page](state);
   }
 
   function update() {
@@ -221,23 +227,24 @@
 
   async function importBackup(event) {
     const input = event.target;
-    try {
-      const data = JSON.parse(await input.files[0].text());
-      if (!isValidBackup(data))
-        throw new Error('invalid backup');
-      if (ask(MESSAGES.replaceData)) {
-        state.db = data;
+    const file = input.files[0];
+    if (file) {
+      const { data, error } = await readBackupFile(file);
+      if (error)
+        notify(error);
+      else if (ask(MESSAGES.replaceData)) {
+        state.db = { current: null, ...data };
         state.page = 'history';
         update();
       }
-    } catch (error) {
-      notify(MESSAGES.invalidBackup);
     }
     input.value = '';
   }
 
   function start() {
-    state.db = load();
+    const { db, warnings } = load();
+    state.db = db;
+    state.warnings = warnings;
     state.player = state.db.players[0]?.id;
     document.addEventListener('click', (event) => dispatch(event, 'action'));
     document.addEventListener('change', (event) => dispatch(event, 'change'));

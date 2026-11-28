@@ -1,6 +1,6 @@
 /**
- * Persistence and files: loading and saving the data, backup validation, JSON and CSV
- * exports, and the browser download. The data is { players, matches, current }.
+ * Persistence and files: loading and saving the data, JSON and CSV exports, and the
+ * browser download. The data is { players, matches, current }.
  */
 (function (Volley) {
   const { STORAGE_KEY, DEFAULT_ROSTER, CATEGORIES } = Volley.config;
@@ -15,9 +15,19 @@
   ];
   const UTF8_BOM = String.fromCharCode(0xfeff);
 
-  function readStored() {
+  function readRaw() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return localStorage.getItem(STORAGE_KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function keepCopy(raw) {
+    const key = `${STORAGE_KEY}-corrupt-${Date.now()}`;
+    try {
+      localStorage.setItem(key, raw);
+      return key;
     } catch (error) {
       return null;
     }
@@ -32,14 +42,41 @@
   }
 
   /**
-   * @brief Loads the stored data, or the default roster when nothing usable is stored.
+   * @brief Names why stored text is unusable.
    *
-   * @returns data object
+   * @param raw - text read from the storage
+   * @returns { data } when usable, { cause: text } otherwise
+   */
+  function inspect(raw) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (error) {
+      return { cause: `illisibles (${error.message})` };
+    }
+    if (Array.isArray(data?.players) && Array.isArray(data?.matches))
+      return { data };
+    return { cause: 'de forme inattendue (liste « players » ou « matches » absente)' };
+  }
+
+  /**
+   * @brief Loads the stored data. Unusable data is copied to another key, never lost.
+   *
+   * @returns { db, warnings } warnings is an array of messages to show, often empty
    */
   function load() {
-    const stored = readStored();
-    const usable = stored && Array.isArray(stored.players) && Array.isArray(stored.matches);
-    return usable ? stored : defaultData();
+    const raw = readRaw();
+    if (raw === null)
+      return { db: defaultData(), warnings: [] };
+    const { data, cause } = inspect(raw);
+    if (data)
+      return { db: data, warnings: [] };
+    const key = keepCopy(raw);
+    const kept = key ? `copie brute gardée sous « ${key} »` : 'copie brute impossible';
+    return {
+      db: defaultData(),
+      warnings: [`Données enregistrées ${cause} : ${kept}, effectif par défaut chargé.`],
+    };
   }
 
   /**
@@ -55,20 +92,6 @@
     } catch (error) {
       return false;
     }
-  }
-
-  /**
-   * @brief Tells whether parsed JSON has the shape of a backup.
-   *
-   * @param data - any parsed JSON
-   * @returns true when players and matches are arrays and every match has arrays
-   */
-  function isValidBackup(data) {
-    return Array.isArray(data?.players)
-      && Array.isArray(data?.matches)
-      && data.matches.every((match) => Array.isArray(match.events)
-        && Array.isArray(match.players)
-        && Array.isArray(match.scores));
   }
 
   /**
@@ -117,5 +140,5 @@
     download('claira-actions.csv', content, 'text/csv;charset=utf-8');
   }
 
-  Volley.storage = { load, save, isValidBackup, exportBackup, exportCsv };
+  Volley.storage = { load, save, exportBackup, exportCsv };
 })(window.Volley = window.Volley || {});

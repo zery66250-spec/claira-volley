@@ -11,6 +11,7 @@
   const DECIDING_SET_TARGET = 15;
   const MIN_LEAD = 2;
   const NO_DATA = 'n/d';
+  const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 
   const SCREENS = [
     { id: 'live', label: 'Direct', icon: '🏐' },
@@ -149,7 +150,6 @@
     removeMatch: 'Supprimer définitivement ce match ?',
     removePlayer: 'Retirer ce joueur des futurs matchs ?',
     replaceData: 'Remplacer les données actuelles par cette sauvegarde ?',
-    invalidBackup: 'Fichier de sauvegarde invalide.',
     storageUnavailable: 'Stockage indisponible : exporte une sauvegarde avant de fermer.',
     cancelMatch: (opponent) => `Annuler le match contre ${opponent} ? `
       + 'Toutes les actions et les scores de ce match seront supprimés définitivement. '
@@ -164,6 +164,7 @@
     DECIDING_SET_TARGET,
     MIN_LEAD,
     NO_DATA,
+    MAX_BACKUP_BYTES,
     SCREENS,
     DEFAULT_ROSTER,
     CATEGORIES,
