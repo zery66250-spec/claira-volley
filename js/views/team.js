@@ -24,7 +24,7 @@
       field('Numéro', 'num', { class: 'player-number', placeholder: 'N°' }),
       field('Poste', 'pos'),
       el.button(
-        { class: 'player-remove', 'data-action': 'delPlayer', 'data-id': player.id },
+        { class: 'player-remove', 'data-action': 'removePlayer', 'data-id': player.id },
         '×',
       ),
     );
@@ -45,7 +45,12 @@
           'Les changements s’appliquent aux nouveaux matchs ; '
             + 'les anciens gardent leur effectif.',
         ),
-        state.db.players.map(playerRow),
+        state.db.players.length
+          ? state.db.players.map(playerRow)
+          : el.p(
+            { class: 'empty' },
+            'Aucun joueur : ajoute le premier avec le bouton ci-dessous.',
+          ),
         el.button({ class: 'full', 'data-action': 'addPlayer' }, '+ Ajouter un joueur'),
       ),
       el.section(

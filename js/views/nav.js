@@ -15,6 +15,7 @@
     return SCREENS.map((screen) => el.button(
       {
         class: screen.id === state.page ? 'active' : '',
+        'aria-current': screen.id === state.page ? 'page' : false,
         'data-action': 'go',
         'data-id': screen.id,
       },

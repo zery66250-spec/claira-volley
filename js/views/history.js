@@ -45,7 +45,26 @@
     );
   }
 
+  function emptyHistory() {
+    return el.section(
+      el.h2('Aucun match enregistré'),
+      el.p(
+        { class: 'empty' },
+        'Les matchs saisis apparaîtront ici, du plus récent au plus ancien.',
+      ),
+      el.button({ 'data-action': 'go', 'data-id': 'live' }, 'Démarrer un match'),
+    );
+  }
+
   function comparison(finished) {
+    if (finished.length === 0)
+      return el.section(
+        el.h2('Comparaison des matchs terminés'),
+        el.p(
+          { class: 'empty' },
+          'Aucun match terminé : la comparaison apparaît dès le premier.',
+        ),
+      );
     const heads = CATEGORIES.map((category) => el.th(category.name));
     const rows = finished.map((match) => el.tr(
       el.td(esc(`${match.opp} ${match.date}`)),
@@ -77,7 +96,7 @@
     const finished = matches.filter((match) => match.done);
     return [
       totals(finished),
-      [...matches].reverse().map(matchCard),
+      matches.length ? [...matches].reverse().map(matchCard) : emptyHistory(),
       comparison(finished),
     ].flat().join('');
   }

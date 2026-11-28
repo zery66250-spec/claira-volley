@@ -13,6 +13,7 @@
   const VOID_TAGS = new Set(['input']);
   const TAGS = [
     'section',
+    'form',
     'div',
     'h2',
     'h3',

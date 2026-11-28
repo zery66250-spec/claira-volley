@@ -146,14 +146,41 @@
     scoresInvalid: 'Vérifie les scores : sets dans l’ordre, 25 points (15 au 5e), '
       + 'deux points d’écart.',
     scoresIncomplete: 'Renseigne les scores jusqu’à trois sets gagnés.',
-    reopenMatch: 'Rouvrir ce match pour modification ?',
-    removeMatch: 'Supprimer définitivement ce match ?',
-    removePlayer: 'Retirer ce joueur des futurs matchs ?',
-    replaceData: 'Remplacer les données actuelles par cette sauvegarde ?',
     storageUnavailable: 'Stockage indisponible : exporte une sauvegarde avant de fermer.',
-    cancelMatch: (opponent) => `Annuler le match contre ${opponent} ? `
-      + 'Toutes les actions et les scores de ce match seront supprimés définitivement. '
-      + 'Les autres matchs seront conservés.',
+  };
+
+  /*
+   * Confirmations: the question, the label of the button that does it, and the label
+   * of the button that keeps things as they are.
+   */
+  const CONFIRMATIONS = {
+    reopenMatch: {
+      message: 'Rouvrir ce match pour modification ?',
+      confirm: 'Rouvrir le match',
+      cancel: 'Laisser terminé',
+    },
+    removeMatch: {
+      message: 'Supprimer définitivement ce match ?',
+      confirm: 'Supprimer le match',
+      cancel: 'Garder le match',
+    },
+    removePlayer: {
+      message: 'Retirer ce joueur des futurs matchs ?',
+      confirm: 'Retirer le joueur',
+      cancel: 'Garder le joueur',
+    },
+    replaceData: {
+      message: 'Remplacer les données actuelles par cette sauvegarde ?',
+      confirm: 'Remplacer les données',
+      cancel: 'Garder mes données',
+    },
+    cancelMatch: (opponent) => ({
+      message: `Annuler le match contre ${opponent} ? `
+        + 'Toutes les actions et les scores de ce match seront supprimés définitivement. '
+        + 'Les autres matchs seront conservés.',
+      confirm: 'Annuler le match',
+      cancel: 'Garder le match',
+    }),
   };
 
   Volley.config = {
@@ -169,5 +196,6 @@
     DEFAULT_ROSTER,
     CATEGORIES,
     MESSAGES,
+    CONFIRMATIONS,
   };
 })(window.Volley = window.Volley || {});

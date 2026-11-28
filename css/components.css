@@ -10,15 +10,20 @@ button {
   padding: 11px;
   min-height: 44px;
   font-weight: 650;
-  transition:
-    background 0.15s,
-    transform 0.12s,
-    box-shadow 0.15s;
   touch-action: manipulation;
 }
 
-button:active:not(:disabled) {
-  transform: scale(0.97);
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      background 0.15s,
+      transform 0.12s,
+      box-shadow 0.15s;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 }
 
 button:focus-visible {
@@ -60,8 +65,10 @@ button.cancel-match {
   margin-top: 16px;
 }
 
-button.cancel-match:hover {
-  background: #ffe0e5;
+@media (hover: hover) {
+  button.cancel-match:hover {
+    background: #ffe0e5;
+  }
 }
 
 /* Navigation bar */
@@ -153,11 +160,34 @@ section {
 }
 
 .notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
   padding: 9px;
   background: #fff4d9;
   border: 1px solid #efd9a3;
   border-radius: 8px;
   font-size: 13px;
+}
+
+dialog.confirm {
+  width: min(92vw, 420px);
+  padding: 20px;
+  border: 1px solid #e5ebf3;
+  border-radius: 20px;
+  color: var(--ink);
+  box-shadow: 0 18px 48px #14233b40;
+}
+
+dialog.confirm::backdrop {
+  background: #101c3280;
+}
+
+dialog.confirm p {
+  margin: 0 0 16px;
+  line-height: 1.5;
 }
 
 /* Live entry: set picker, category bar, action buttons, score */

@@ -28,6 +28,23 @@
     return el.tr(el.td(esc(player.n)), values.map((value) => el.td(value)));
   }
 
+  function playersTable(category, events, players, heads, team) {
+    if (players.length === 0)
+      return el.p(
+        { class: 'empty' },
+        'Aucun joueur sur ce match : pas de statistiques individuelles.',
+      );
+    return el.div(
+      { class: 'scroll' },
+      el.table(
+        { class: 'statstable' },
+        el.thead(el.tr(el.th('Joueur'), heads)),
+        el.tbody(players.map((player) => playerRow(category, player, events))),
+        el.tfoot(el.tr(el.th('ÉQUIPE'), team.map((value) => el.td(value)))),
+      ),
+    );
+  }
+
   function categorySection(category, events, players) {
     const definition = CATEGORIES[category];
     const counts = tally(events, category);
@@ -45,15 +62,7 @@
       ))),
       distribution(category, counts, total),
       el.h3('👤 Statistiques individuelles'),
-      el.div(
-        { class: 'scroll' },
-        el.table(
-          { class: 'statstable' },
-          el.thead(el.tr(el.th('Joueur'), heads)),
-          el.tbody(players.map((player) => playerRow(category, player, events))),
-          el.tfoot(el.tr(el.th('ÉQUIPE'), team.map((value) => el.td(value)))),
-        ),
-      ),
+      playersTable(category, events, players, heads, team),
       el.small(`Les pourcentages sont calculés sur ${total} action(s) saisie(s) `
         + 'pour cette catégorie.'),
     );
@@ -91,7 +100,7 @@
       esc(`${match.date} · ${match.opp}`) + (match.done ? '' : ' (en cours)'),
     ));
     return el.select(
-      { 'data-change': 'selectMatch' },
+      { id: 'match-select', 'data-change': 'selectMatch' },
       el.option(
         { value: 'all', selected: state.selected === 'all' },
         'Saison : matchs terminés',
@@ -115,7 +124,7 @@
     return [
       el.section(
         el.h2('📊 Bilan statistique'),
-        el.label('Match ou saison'),
+        el.label({ for: 'match-select' }, 'Match ou saison'),
         matchSelector(state),
         season || !shown[0] ? '' : matchSummary(shown[0]),
         el.p(

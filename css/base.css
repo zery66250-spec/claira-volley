@@ -81,6 +81,32 @@ main {
   padding: 16px 12px;
 }
 
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 10;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.empty {
+  margin: 0 0 12px;
+  color: #536781;
+  line-height: 1.5;
+}
+
 footer {
   padding: 12px 15px 25px;
   text-align: center;
@@ -101,7 +127,8 @@ h3 {
   color: #384d69;
 }
 
-label {
+label,
+.field-label {
   display: block;
   font-size: 13px;
   font-weight: 700;

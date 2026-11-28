@@ -9,9 +9,9 @@
   function newMatchForm() {
     return el.section(
       el.h2('🏐 Nouveau match'),
-      el.label('Adversaire'),
+      el.label({ for: 'opp' }, 'Adversaire'),
       el.input({ id: 'opp', placeholder: 'Nom de l’équipe adverse' }),
-      el.label('Date'),
+      el.label({ for: 'date' }, 'Date'),
       el.input({ id: 'date', type: 'date', value: today() }),
       el.button(
         { class: 'primary full', 'data-action': 'newMatch' },
@@ -24,37 +24,46 @@
     const buttons = Array.from({ length: SET_COUNT }, (_, rank) => el.button(
       {
         class: rank + 1 === current ? 'active' : '',
+        'aria-pressed': rank + 1 === current,
         'data-action': 'changeSet',
         'data-index': rank + 1,
       },
       `S${rank + 1}`,
     ));
-    return el.div({ class: 'row sets' }, buttons);
+    return el.div({ class: 'row sets', role: 'group', 'aria-label': 'Set' }, buttons);
   }
 
   function playerPicker(match, playerId) {
     const buttons = match.players.map((player) => el.button(
       {
         class: player.id === playerId ? 'active' : '',
+        'aria-pressed': player.id === playerId,
         'data-action': 'pickPlayer',
         'data-id': player.id,
       },
       `${player.num ? `#${esc(player.num)} ` : ''}${esc(player.n)}`,
     ));
-    return el.div({ class: 'grid' }, buttons);
+    return el.div(
+      { class: 'grid', role: 'group', 'aria-labelledby': 'players-label' },
+      buttons,
+    );
   }
 
   function categoryPicker(current) {
     const buttons = CATEGORIES.map((category, rank) => el.button(
       {
         class: rank === current ? 'active' : '',
+        'aria-pressed': rank === current,
         'data-action': 'pickCategory',
         'data-index': rank,
       },
       el.span(category.icon),
       category.name,
     ));
-    return el.div({ class: 'categorybar' }, buttons);
+    return el.div(
+      { class: 'categorybar', role: 'group', 'aria-labelledby': 'actions-label' },
+      buttons,
+    );
   }
 
   function actionButtons(match, state) {
@@ -69,7 +78,7 @@
         el.b(`${taps} +`),
       );
     });
-    return el.div({ class: 'actions' }, buttons);
+    return el.div({ class: 'actions', role: 'group', 'aria-label': 'Résultat' }, buttons);
   }
 
   function lastActionText(match, last) {
@@ -81,15 +90,31 @@
       + category.actions[last.a].label;
   }
 
+  function noPlayers() {
+    return [
+      el.p(
+        { class: 'empty' },
+        'Aucun joueur dans l’effectif : ajoute des joueurs pour saisir des actions.',
+      ),
+      el.button({ 'data-action': 'go', 'data-id': 'team' }, 'Ouvrir l’équipe'),
+      el.button(
+        { class: 'full cancel-match', 'data-action': 'cancelMatch' },
+        '🗑️ Annuler le match en cours',
+      ),
+    ];
+  }
+
   function entryControls(match, state) {
     const player = match.players.find((candidate) => candidate.id === state.player)
       || match.players[0];
     const last = match.events.at(-1);
+    if (match.players.length === 0)
+      return noPlayers();
     return [
       setPicker(state.set),
-      el.label('Joueur'),
+      el.div({ class: 'field-label', id: 'players-label' }, 'Joueur'),
       playerPicker(match, state.player),
-      el.label('Action'),
+      el.div({ class: 'field-label', id: 'actions-label' }, 'Action'),
       categoryPicker(state.category),
       el.h2(
         { class: 'player-title' },
