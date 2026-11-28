@@ -1,0 +1,28 @@
+/**
+ * Navigation bar: one button per screen, the current one highlighted.
+ */
+(function (Volley) {
+  const { SCREENS } = Volley.config;
+  const { el } = Volley.util;
+
+  /**
+   * @brief Renders the navigation bar content.
+   *
+   * @param state - application state
+   * @returns HTML string
+   */
+  function nav(state) {
+    return SCREENS.map((screen) => el.button(
+      {
+        class: screen.id === state.page ? 'active' : '',
+        'data-action': 'go',
+        'data-id': screen.id,
+      },
+      el.span(screen.icon),
+      screen.label,
+    )).join('');
+  }
+
+  Volley.views = Volley.views || {};
+  Volley.views.nav = nav;
+})(window.Volley = window.Volley || {});

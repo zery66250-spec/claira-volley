@@ -1,0 +1,46 @@
+/* Statistics screen: summary grid, per-player table, section heading. */
+.summarygrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 8px;
+}
+
+.summarygrid .metric {
+  padding: 11px;
+  min-height: 74px;
+}
+
+.summarygrid strong {
+  font-size: 20px;
+}
+
+.statstable th:first-child,
+.statstable td:first-child {
+  position: sticky;
+  left: 0;
+  background: #fff;
+}
+
+.statstable thead th:first-child {
+  background: #eef4fc;
+}
+
+.statstable tfoot td,
+.statstable tfoot th {
+  background: #102444;
+  color: white;
+  font-weight: bold;
+}
+
+.statstable tbody tr:nth-child(even) td {
+  background: #f3f7fc;
+}
+
+.statsection h2 {
+  border-bottom: 1px solid #e5ebf3;
+  padding-bottom: 12px;
+}
+
+.statsection small {
+  line-height: 1.4;
+}

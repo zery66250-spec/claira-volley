@@ -1,0 +1,8 @@
+/* Design tokens: values shared by several rules. */
+:root {
+  --ink: #14233b;
+  --tone-good: #16966a;
+  --tone-neutral: #2474d9;
+  --tone-bad: #d34545;
+  --tone-warn: #d49a29;
+}
