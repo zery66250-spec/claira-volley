@@ -5,6 +5,7 @@
  */
 (function (Volley) {
   const { SET_COUNT, CATEGORIES, MAX_BACKUP_BYTES } = Volley.config;
+  const { checkScores: checkFinished } = Volley.domain;
   const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
   const MIB = 1024 * 1024;
   const MAX_SHOWN = 40;
@@ -15,6 +16,10 @@
     && !Array.isArray(value);
   const isText = (value) => typeof value === 'string';
   const isFilled = (value) => isText(value) && value !== '';
+  const isDate = (value) => {
+    const time = isText(value) && DATE_PATTERN.test(value) ? Date.parse(value) : NaN;
+    return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value;
+  };
   const isScore = (value) => value === ''
     || (typeof value === 'number' && Number.isFinite(value) && value >= 0);
   const isIndex = (value, size) => Number.isInteger(value) && value >= 0 && value < size;
@@ -102,15 +107,20 @@
     return null;
   }
 
+  const checkDone = (match, where) => (match.done && checkFinished(match).error
+    ? problem(where, 'done', 'vrai seulement si les scores forment un match terminé', true)
+    : null);
+
   const checkMatch = (match, where) => firstProblem(match, where, [
     ['id', 'un texte non vide', isFilled],
     ['opp', 'un texte non vide', isFilled],
-    ['date', 'une date AAAA-MM-JJ', (v) => isText(v) && DATE_PATTERN.test(v)],
+    ['date', 'une date AAAA-MM-JJ existante', isDate],
     ['done', 'vrai ou faux', (v) => typeof v === 'boolean'],
   ])
     || checkItems(match.players, where, 'players', checkPlayer)
     || checkItems(match.events, where, 'events', checkEvent)
-    || checkScores(match.scores, where);
+    || checkScores(match.scores, where)
+    || checkDone(match, where);
 
   const hasDuplicates = (ids) => new Set(ids).size !== ids.length;
 
@@ -174,5 +184,5 @@
     return found ? { error: `${prefix} : ${found}` } : { data: parsed.data };
   }
 
-  Volley.backup = { readBackupFile };
+  Volley.backup = { readBackupFile, validate };
 })(window.Volley = window.Volley || {});

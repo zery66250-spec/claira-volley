@@ -149,7 +149,7 @@
     scoresIncomplete: 'Renseigne les scores jusqu’à trois sets gagnés.',
     storageUnavailable: 'Stockage indisponible : exporte une sauvegarde avant de fermer.',
     themeNotKept: 'Ce choix d’apparence ne peut pas être gardé : '
-      + 'la page reprendra le réglage de l’appareil au prochain chargement.',
+      + 'la page reviendra au thème clair au prochain chargement.',
   };
 
   /*

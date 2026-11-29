@@ -29,6 +29,15 @@
   }
 
   /**
+   * @brief Tells which theme the page shows now, whatever the storage kept.
+   *
+   * @returns "dark" or "light"
+   */
+  function current() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  /**
    * @brief Applies a choice and keeps it for the next visit.
    *
    * @param choice - "light" or "dark"
@@ -46,5 +55,5 @@
 
   apply(read());
 
-  Volley.theme = { read, choose };
+  Volley.theme = { read, current, choose };
 })(window.Volley = window.Volley || {});

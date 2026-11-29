@@ -54,9 +54,12 @@
     } catch (error) {
       return { cause: `illisibles (${error.message})` };
     }
-    if (Array.isArray(data?.players) && Array.isArray(data?.matches))
-      return { data };
-    return { cause: 'de forme inattendue (liste « players » ou « matches » absente)' };
+    if (!Array.isArray(data?.players) || !Array.isArray(data?.matches))
+      return { cause: 'de forme inattendue (liste « players » ou « matches » absente)' };
+    if (data.current && !data.matches.some((match) => match?.id === data.current))
+      data.current = null;
+    const found = Volley.backup.validate(data);
+    return found ? { cause: `de forme inattendue (${found})` } : { data };
   }
 
   /**
