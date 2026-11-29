@@ -50,36 +50,32 @@
     );
   }
 
-  function categoryPicker(current) {
-    const buttons = CATEGORIES.map((category, rank) => el.button(
-      {
-        class: rank === current ? 'active' : '',
-        'aria-pressed': String(rank === current),
-        'data-action': 'pickCategory',
-        'data-index': rank,
-      },
-      icon(category.icon),
-      el.span(category.name),
-    ));
-    return el.div(
-      { class: 'categorybar', role: 'group', 'aria-labelledby': 'actions-label' },
-      buttons,
-    );
-  }
-
   function actionButtons(match, state) {
     const buttons = CATEGORIES[state.category].actions.map((action, rank) => {
       const taps = match.events.filter((event) => event.p === state.player
         && event.s === state.set
         && event.c === state.category
         && event.a === rank).length;
-      return el.button(
-        { class: action.tone, 'data-action': 'act', 'data-index': rank },
-        el.span({ class: 'actionname' }, icon(action.tone), el.span(action.label)),
-        el.span(
-          { class: 'tap' },
-          el.small(`${taps} saisie${taps > 1 ? 's' : ''}`),
-          el.i({ 'aria-hidden': 'true' }, '+1'),
+      return el.div(
+        { class: `result ${action.tone}` },
+        el.button(
+          { class: 'plus', 'data-action': 'act', 'data-index': rank },
+          el.span({ class: 'actionname' }, icon(action.tone), el.span(action.label)),
+          el.span(
+            { class: 'tap' },
+            el.small(`Total : ${taps}`),
+            el.i({ 'aria-hidden': 'true' }, '+1'),
+          ),
+        ),
+        el.button(
+          {
+            class: 'minus',
+            'aria-label': `Retirer une saisie : ${action.label}`,
+            'data-action': 'unact',
+            'data-index': rank,
+            disabled: taps === 0,
+          },
+          '−1',
         ),
       );
     });
@@ -99,9 +95,9 @@
     return [
       el.p(
         { class: 'empty' },
-        'Aucun joueur dans l’effectif : ajoute des joueurs pour saisir des actions.',
+        'Ce match n’a aucun joueur : annule-le, ajoute des joueurs dans l’équipe, '
+          + 'puis crée un nouveau match.',
       ),
-      el.button({ 'data-action': 'go', 'data-id': 'team' }, 'Ouvrir l’équipe'),
       el.button(
         { class: 'full cancel-match', 'data-action': 'cancelMatch' },
         'Annuler le match en cours',
@@ -120,7 +116,11 @@
       el.div({ class: 'field-label', id: 'players-label' }, 'Joueur'),
       playerPicker(match, state.player),
       el.div({ class: 'field-label', id: 'actions-label' }, 'Action'),
-      categoryPicker(state.category),
+      Volley.views.categoryBar(
+        state.category,
+        'pickCategory',
+        { 'aria-labelledby': 'actions-label' },
+      ),
       el.h2(
         { class: 'player-title' },
         `${esc(player?.n)} · ${CATEGORIES[state.category].name}`,

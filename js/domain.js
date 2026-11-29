@@ -103,6 +103,22 @@
   }
 
   /**
+   * @brief Finds the last event recorded for a player, set, category and action.
+   *
+   * @param events - list of events of a match
+   * @param key - { p, s, c, a } of the wanted event
+   * @returns index in the list, or -1 when none matches
+   */
+  function lastIndexOfAction(events, key) {
+    for (let rank = events.length - 1; rank >= 0; rank--) {
+      const event = events[rank];
+      if (event.p === key.p && event.s === key.s && event.c === key.c && event.a === key.a)
+        return rank;
+    }
+    return -1;
+  }
+
+  /**
    * @brief Checks that the scores describe a finished match.
    *
    * @param match - a match
@@ -138,6 +154,7 @@
   }
 
   Volley.domain = {
+    lastIndexOfAction,
     sum,
     findMatch,
     tally,

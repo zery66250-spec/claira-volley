@@ -92,23 +92,6 @@
     );
   }
 
-  function categoryPicker(current) {
-    const buttons = CATEGORIES.map((definition, rank) => el.button(
-      {
-        class: rank === current ? 'active' : '',
-        'aria-pressed': String(rank === current),
-        'data-action': 'pickStatCategory',
-        'data-index': rank,
-      },
-      icon(definition.icon),
-      el.span(definition.name),
-    ));
-    return el.div(
-      { class: 'categorybar', role: 'group', 'aria-label': 'Catégorie affichée' },
-      buttons,
-    );
-  }
-
   function categorySections(matches, current) {
     const players = new Map();
     for (const match of matches)
@@ -116,7 +99,11 @@
         players.set(player.id, player);
     const events = matches.flatMap((match) => match.events);
     return [
-      categoryPicker(current),
+      Volley.views.categoryBar(
+        current,
+        'pickStatCategory',
+        { 'aria-label': 'Catégorie affichée' },
+      ),
       ...CATEGORIES.map((_, category) => categorySection(
         category,
         events,
@@ -162,6 +149,15 @@
    */
   function stats(state) {
     const { matches } = state.db;
+    if (matches.length === 0)
+      return el.section(
+        el.h2('Bilan statistique'),
+        el.p(
+          { class: 'empty' },
+          'Aucun match enregistré : crée un match depuis l’écran Direct pour voir '
+            + 'les statistiques.',
+        ),
+      );
     const season = state.selected === 'all';
     const shown = season
       ? matches.filter((match) => match.done)

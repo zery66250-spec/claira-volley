@@ -20,7 +20,7 @@ Application en ligne : [zery66250-spec.github.io/claira-volley](https://zery6625
 
 L'interface se compose de cinq écrans, accessibles par la barre de navigation : en bas de l'écran sur téléphone, à portée du pouce, en haut sur tablette et ordinateur.
 
-- **Direct** : création d'un match (adversaire, date), puis saisie des actions. On choisit le set (1 à 5), le joueur, la catégorie, puis le résultat de l'action. Un compteur affiche le nombre d'actions déjà saisies pour le joueur, le set et la catégorie en cours. La dernière action peut être annulée. Un match en cours peut être annulé entièrement, après confirmation.
+- **Direct** : création d'un match (adversaire, date), puis saisie des actions. On choisit le set (1 à 5), le joueur, la catégorie, puis le résultat de l'action. Chaque résultat est un bloc à deux zones : « +1 » ajoute une saisie, « −1 » retire la dernière saisie de ce résultat, et « Total » compte les saisies du joueur, du set et de la catégorie en cours. La dernière action peut aussi être annulée. Un match en cours peut être annulé entièrement, après confirmation.
 - **Scores** : saisie des points de chaque set. Le score en sets gagnés se calcule seul (25 points, 15 au cinquième set, deux points d'écart). Le match se termine quand l'un des camps a gagné trois sets et que les scores sont cohérents ; un match terminé peut être rouvert pour correction. Le score n'est pas déduit des actions saisies.
 - **Stats** : bilan par catégorie, pour un match choisi ou pour l'ensemble des matchs terminés de la saison. Cinq boutons (Service, Réception, Contre, Attaque, Défense) affichent une catégorie à la fois ; le choix est gardé quand on change de match. La catégorie présente une barre de répartition, la ligne de l'équipe, un bloc par joueur ayant agi et, sur une ligne, les joueurs sans action. Le bilan s'imprime ou s'exporte en PDF depuis le navigateur, avec les cinq catégories.
 - **Historique** : nombre de matchs, de victoires et de défaites, liste des matchs avec leurs scores, ouverture d'un match, accès à ses statistiques, suppression, et tableau comparant les matchs terminés.
@@ -38,7 +38,7 @@ L'apparence est claire par défaut (neutres chauds, accent ambre). L'interrupteu
 | Attaque | Gagnante, Défendue, Ratée |
 | Défense | Parfaite, Réussie, Ratée |
 
-Les pourcentages de l'équipe se calculent sur le total des actions de l'équipe, pas sur la moyenne des joueurs. Une valeur absente signifie qu'aucune action n'a été saisie dans la catégorie.
+Les pourcentages de l'équipe se calculent sur le total des actions de l'équipe, pas sur la moyenne des joueurs. « n/d » signifie qu'aucune action n'a été saisie dans la catégorie.
 
 ## Données et sauvegarde
 
@@ -50,7 +50,7 @@ Les pourcentages de l'équipe se calculent sur le total des actions de l'équipe
 
 ## Architecture
 
-La page `index.html` charge des feuilles de style et des scripts classiques du dossier du projet. Il n'y a aucune dépendance, aucune ressource distante et aucune étape de construction.
+La page `index.html` charge des feuilles de style et des scripts classiques du dossier du projet, ainsi que l'icône `favicon.svg`. Il n'y a aucune dépendance, aucune ressource distante et aucune étape de construction.
 
 - `css/` : `tokens.css` (couleurs claires et sombres, tailles, espacements), `base.css` (page, texte, champs), `components.css` (boutons, navigation, cartes, tableaux, dialogue), `views.css` (écran des statistiques), `print.css` (impression).
 - `js/` : `config.js` (règles du score, écrans, catégories, effectif par défaut, messages), `theme.js` (apparence claire ou sombre), `util.js` (échappement HTML, identifiants, dates), `icons.js` (icônes), `domain.js` (logique des matchs et des statistiques, sans accès à la page), `storage.js` (stockage local, exports), `backup.js` (lecture et contrôle d'une sauvegarde), `dialogs.js` (confirmations), `app.js` (état, actions de l'utilisateur, affichage).

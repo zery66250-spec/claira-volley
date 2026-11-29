@@ -6,7 +6,7 @@
 (function (Volley) {
   const { SET_COUNT, MESSAGES, CONFIRMATIONS } = Volley.config;
   const { el, esc, byId, uid, today } = Volley.util;
-  const { findMatch, matchResult, checkScores } = Volley.domain;
+  const { findMatch, matchResult, checkScores, lastIndexOfAction } = Volley.domain;
   const { load, save, exportBackup, exportCsv } = Volley.storage;
   const { readBackupFile } = Volley.backup;
   const { ask } = Volley.dialogs;
@@ -85,7 +85,9 @@
       ...state.notices.map((message, index) => noticeLine(message, 'dismissNotice', index)),
       state.saved ? '' : noticeLine(MESSAGES.storageUnavailable),
     ];
-    byId('notices').innerHTML = lines.join('');
+    const html = lines.join('');
+    if (byId('notices').innerHTML !== html)
+      byId('notices').innerHTML = html;
   }
 
   function notify(message) {
@@ -198,9 +200,11 @@
       render();
     },
     toggleTheme: () => {
-      if (!Volley.theme.choose(Volley.theme.read() === 'dark' ? 'light' : 'dark'))
+      const next = Volley.theme.current() === 'dark' ? 'light' : 'dark';
+      if (!Volley.theme.choose(next))
         notify(MESSAGES.themeNotKept);
-      render();
+      document.querySelector('.themetoggle')
+        .setAttribute('aria-checked', String(next === 'dark'));
     },
     pickStatCategory: ({ index }) => {
       state.statCategory = Number(index);
@@ -216,6 +220,17 @@
         c: state.category,
         a: Number(index),
       });
+      update();
+    },
+    unact: ({ index }) => {
+      const match = currentMatch();
+      if (!match || match.done)
+        return;
+      const key = { p: state.player, s: state.set, c: state.category, a: Number(index) };
+      const rank = lastIndexOfAction(match.events, key);
+      if (rank < 0)
+        return;
+      match.events.splice(rank, 1);
       update();
     },
     undo: () => {
@@ -309,6 +324,7 @@
         notify(error);
       else if (await ask(CONFIRMATIONS.replaceData)) {
         state.db = { current: null, ...data };
+        state.selected = 'all';
         state.page = 'history';
         update();
       }
