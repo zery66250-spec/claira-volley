@@ -4,18 +4,19 @@
 (function (Volley) {
   const { CATEGORIES, SET_COUNT } = Volley.config;
   const { el, esc, today } = Volley.util;
+  const { icon } = Volley.icons;
   const { findMatch, matchResult } = Volley.domain;
 
   function newMatchForm() {
     return el.section(
-      el.h2('🏐 Nouveau match'),
+      el.h2('Nouveau match'),
       el.label({ for: 'opp' }, 'Adversaire'),
       el.input({ id: 'opp', placeholder: 'Nom de l’équipe adverse' }),
       el.label({ for: 'date' }, 'Date'),
       el.input({ id: 'date', type: 'date', value: today() }),
       el.button(
         { class: 'primary full', 'data-action': 'newMatch' },
-        '▶ Démarrer le match',
+        'Démarrer le match',
       ),
     );
   }
@@ -24,7 +25,7 @@
     const buttons = Array.from({ length: SET_COUNT }, (_, rank) => el.button(
       {
         class: rank + 1 === current ? 'active' : '',
-        'aria-pressed': rank + 1 === current,
+        'aria-pressed': String(rank + 1 === current),
         'data-action': 'changeSet',
         'data-index': rank + 1,
       },
@@ -37,7 +38,7 @@
     const buttons = match.players.map((player) => el.button(
       {
         class: player.id === playerId ? 'active' : '',
-        'aria-pressed': player.id === playerId,
+        'aria-pressed': String(player.id === playerId),
         'data-action': 'pickPlayer',
         'data-id': player.id,
       },
@@ -53,12 +54,12 @@
     const buttons = CATEGORIES.map((category, rank) => el.button(
       {
         class: rank === current ? 'active' : '',
-        'aria-pressed': rank === current,
+        'aria-pressed': String(rank === current),
         'data-action': 'pickCategory',
         'data-index': rank,
       },
-      el.span(category.icon),
-      category.name,
+      icon(category.icon),
+      el.span(category.name),
     ));
     return el.div(
       { class: 'categorybar', role: 'group', 'aria-labelledby': 'actions-label' },
@@ -74,7 +75,7 @@
         && event.a === rank).length;
       return el.button(
         { class: action.tone, 'data-action': 'act', 'data-index': rank },
-        el.span({ class: 'actionname' }, el.span(action.icon), action.label),
+        el.span({ class: 'actionname' }, icon(action.tone), el.span(action.label)),
         el.b(`${taps} +`),
       );
     });
@@ -99,7 +100,7 @@
       el.button({ 'data-action': 'go', 'data-id': 'team' }, 'Ouvrir l’équipe'),
       el.button(
         { class: 'full cancel-match', 'data-action': 'cancelMatch' },
-        '🗑️ Annuler le match en cours',
+        'Annuler le match en cours',
       ),
     ];
   }
@@ -123,7 +124,7 @@
       actionButtons(match, state),
       el.button(
         { class: 'full', 'data-action': 'undo', disabled: !last },
-        '↶ Annuler la dernière action',
+        [icon('undo'), 'Annuler la dernière action'],
       ),
       el.p(
         { class: 'muted' },
@@ -131,11 +132,11 @@
       ),
       el.button(
         { class: 'full', 'data-action': 'go', 'data-id': 'scores' },
-        '🏆 Saisir les scores / terminer',
+        'Saisir les scores ou terminer',
       ),
       el.button(
         { class: 'full cancel-match', 'data-action': 'cancelMatch' },
-        '🗑️ Annuler le match en cours',
+        'Annuler le match en cours',
       ),
     ];
   }

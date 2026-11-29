@@ -4,6 +4,7 @@
 (function (Volley) {
   const { SCREENS } = Volley.config;
   const { el } = Volley.util;
+  const { icon } = Volley.icons;
 
   /**
    * @brief Renders the navigation bar content.
@@ -19,8 +20,8 @@
         'data-action': 'go',
         'data-id': screen.id,
       },
-      el.span(screen.icon),
-      screen.label,
+      icon(screen.id),
+      el.span(screen.label),
     )).join('');
   }
 

@@ -27,7 +27,7 @@
     return [
       el.button(
         { class: 'primary full', 'data-action': 'finish' },
-        '✅ Terminer et enregistrer le match',
+        'Terminer et enregistrer le match',
       ),
       el.button(
         { class: 'full', 'data-action': 'go', 'data-id': 'live' },
@@ -35,7 +35,7 @@
       ),
       el.button(
         { class: 'full cancel-match', 'data-action': 'cancelMatch' },
-        '🗑️ Annuler le match en cours',
+        'Annuler le match en cours',
       ),
     ];
   }
@@ -54,6 +54,7 @@
       el.h2(`Scores · ${esc(match.opp)}`),
       el.div({ class: 'score', id: 'scoreSummary' }, matchResult(match).text),
       el.table(
+        { class: 'scoretable' },
         el.thead(el.tr(el.th('Set'), el.th('Claira'), el.th('Adversaire'))),
         el.tbody(match.scores.map((row, set) => scoreRow(match, row, set))),
       ),

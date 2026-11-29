@@ -1,8 +1,9 @@
 /**
- * Team screen: roster editing, backup and restore, CSV export.
+ * Team screen: roster editing, backup and restore, CSV export, appearance.
  */
 (function (Volley) {
   const { el } = Volley.util;
+  const { icon } = Volley.icons;
 
   const fullButton = (action, label) => el.button(
     { class: 'full', 'data-action': action },
@@ -24,9 +25,30 @@
       field('Numéro', 'num', { class: 'player-number', placeholder: 'N°' }),
       field('Poste', 'pos'),
       el.button(
-        { class: 'player-remove', 'data-action': 'removePlayer', 'data-id': player.id },
-        '×',
+        {
+          class: 'player-remove',
+          'aria-label': `Retirer ${player.n || 'ce joueur'}`,
+          'data-action': 'removePlayer',
+          'data-id': player.id,
+        },
+        icon('close'),
       ),
+    );
+  }
+
+  function themePicker() {
+    const current = Volley.theme.read();
+    return el.div(
+      { class: 'themebar', role: 'group', 'aria-label': 'Apparence' },
+      Volley.theme.THEMES.map((theme) => el.button(
+        {
+          class: theme.id === current ? 'active' : '',
+          'aria-pressed': String(theme.id === current),
+          'data-action': 'setTheme',
+          'data-id': theme.id,
+        },
+        theme.label,
+      )),
     );
   }
 
@@ -39,7 +61,7 @@
   function team(state) {
     return [
       el.section(
-        el.h2('👥 Effectif'),
+        el.h2('Effectif'),
         el.p(
           { class: 'muted' },
           'Les changements s’appliquent aux nouveaux matchs ; '
@@ -54,13 +76,21 @@
         el.button({ class: 'full', 'data-action': 'addPlayer' }, '+ Ajouter un joueur'),
       ),
       el.section(
-        el.h2('💾 Sauvegarde'),
+        el.h2('Sauvegarde'),
         fullButton('backup', 'Exporter tous les matchs (JSON)'),
         fullButton('chooseImport', 'Restaurer une sauvegarde'),
         fullButton('exportCsv', 'Exporter les statistiques (CSV)'),
         el.p(
           { class: 'muted' },
           'La sauvegarde JSON permet de transférer les données vers un autre appareil.',
+        ),
+      ),
+      el.section(
+        el.h2('Apparence'),
+        themePicker(),
+        el.p(
+          { class: 'muted' },
+          '« Automatique » suit le réglage clair ou sombre de l’appareil.',
         ),
       ),
     ].flat().join('');

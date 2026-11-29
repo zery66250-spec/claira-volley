@@ -1,9 +1,17 @@
 /* Print: hide the chrome, flatten cards, keep colors, compact statistics tables. */
 @media print {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    color-scheme: light;
+  }
+
   nav,
+  .categorybar,
   button,
   header,
-  footer {
+  footer,
+  .skip-link {
     display: none !important;
   }
 
@@ -12,42 +20,21 @@
   }
 
   section {
+    padding: var(--s-3);
     border: 0;
     box-shadow: none;
-    padding: 10px;
-  }
-
-  .scroll {
-    border: 0;
-    overflow: visible;
-  }
-
-  .metric {
     break-inside: avoid;
   }
 
-  .resultbar,
   .metric,
+  .resultbar,
   tfoot {
+    break-inside: avoid;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .statstable {
-    font-size: 10px;
-    white-space: normal;
-  }
-
-  .statstable td,
-  .statstable th {
-    padding: 4px;
-  }
-
-  .statsection {
-    break-inside: avoid;
-  }
-
-  .summarygrid {
-    grid-template-columns: repeat(4, 1fr);
+  table {
+    font-size: var(--fs-xs);
   }
 }

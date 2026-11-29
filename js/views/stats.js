@@ -4,6 +4,7 @@
 (function (Volley) {
   const { CATEGORIES, NO_DATA } = Volley.config;
   const { el, esc } = Volley.util;
+  const { icon } = Volley.icons;
   const { sum, tally, percent, statValues, matchResult } = Volley.domain;
 
   function distribution(category, counts, total) {
@@ -22,10 +23,19 @@
     ];
   }
 
+  const cell = (column, value) => el.td(
+    { 'data-label': column.head, 'data-key': column.key ? '' : false },
+    value,
+  );
+
   function playerRow(category, player, events) {
     const own = events.filter((event) => event.p === player.id);
     const values = statValues(category, tally(own, category));
-    return el.tr(el.td(esc(player.n)), values.map((value) => el.td(value)));
+    const columns = CATEGORIES[category].columns;
+    return el.tr(
+      el.td({ 'data-key': '' }, esc(player.n)),
+      values.map((value, rank) => cell(columns[rank], value)),
+    );
   }
 
   function playersTable(category, events, players, heads, team) {
@@ -34,51 +44,86 @@
         { class: 'empty' },
         'Aucun joueur sur ce match : pas de statistiques individuelles.',
       );
-    return el.div(
-      { class: 'scroll' },
-      el.table(
-        { class: 'statstable' },
-        el.thead(el.tr(el.th('Joueur'), heads)),
-        el.tbody(players.map((player) => playerRow(category, player, events))),
-        el.tfoot(el.tr(el.th('ÉQUIPE'), team.map((value) => el.td(value)))),
-      ),
+    return el.table(
+      { class: 'statstable rtable' },
+      el.thead(el.tr(el.th({ 'data-key': '' }, 'Joueur'), heads)),
+      el.tbody(players.map((player) => playerRow(category, player, events))),
+      el.tfoot(el.tr(
+        el.th({ 'data-key': '' }, 'Équipe'),
+        team.map((value, rank) => cell(CATEGORIES[category].columns[rank], value)),
+      )),
     );
   }
 
-  function categorySection(category, events, players) {
+  const hasPlayed = (category, events) => (player) => events
+    .some((event) => event.p === player.id && event.c === category);
+
+  function idleLine(idle) {
+    return idle.length
+      ? el.p(
+        { class: 'idle' },
+        el.b('Sans action :'),
+        ` ${idle.map((player) => esc(player.n)).join(', ')}`,
+      )
+      : '';
+  }
+
+  function categorySection(category, events, players, shown) {
     const definition = CATEGORIES[category];
     const counts = tally(events, category);
     const total = sum(counts);
     const team = statValues(category, counts);
-    const heads = definition.columns.map((column) => el.th(column.head));
+    const heads = definition.columns.map((column) => el.th(
+      { 'data-key': column.key ? '' : false },
+      column.head,
+    ));
+    const active = players.filter(hasPlayed(category, events));
+    const idle = players.filter((player) => !active.includes(player));
     return el.section(
-      { class: 'statsection' },
-      el.h2(`${definition.icon} ${definition.name}`),
-      el.h3('📊 Bilan collectif'),
-      el.div({ class: 'summarygrid' }, definition.columns.map((column, rank) => el.div(
-        { class: 'metric' },
-        el.small(column.head),
-        el.strong(team[rank]),
-      ))),
+      { class: shown ? 'statsection' : 'statsection off' },
+      el.h2(icon(definition.icon), el.span(definition.name)),
       distribution(category, counts, total),
-      el.h3('👤 Statistiques individuelles'),
-      playersTable(category, events, players, heads, team),
+      active.length
+        ? playersTable(category, events, active, heads, team)
+        : el.p({ class: 'empty' }, 'Aucune action saisie dans cette catégorie.'),
+      idleLine(active.length ? idle : []),
       el.small(`Les pourcentages sont calculés sur ${total} action(s) saisie(s) `
         + 'pour cette catégorie.'),
     );
   }
 
-  function categorySections(matches) {
+  function categoryPicker(current) {
+    const buttons = CATEGORIES.map((definition, rank) => el.button(
+      {
+        class: rank === current ? 'active' : '',
+        'aria-pressed': String(rank === current),
+        'data-action': 'pickStatCategory',
+        'data-index': rank,
+      },
+      icon(definition.icon),
+      el.span(definition.name),
+    ));
+    return el.div(
+      { class: 'categorybar', role: 'group', 'aria-label': 'Catégorie affichée' },
+      buttons,
+    );
+  }
+
+  function categorySections(matches, current) {
     const players = new Map();
     for (const match of matches)
       for (const player of match.players)
         players.set(player.id, player);
     const events = matches.flatMap((match) => match.events);
-    return CATEGORIES.map((_, category) => categorySection(
-      category,
-      events,
-      [...players.values()],
-    ));
+    return [
+      categoryPicker(current),
+      ...CATEGORIES.map((_, category) => categorySection(
+        category,
+        events,
+        [...players.values()],
+        category === current,
+      )),
+    ];
   }
 
   function matchSummary(match) {
@@ -123,7 +168,7 @@
       : matches.filter((match) => match.id === state.selected);
     return [
       el.section(
-        el.h2('📊 Bilan statistique'),
+        el.h2('Bilan statistique'),
         el.label({ for: 'match-select' }, 'Match ou saison'),
         matchSelector(state),
         season || !shown[0] ? '' : matchSummary(shown[0]),
@@ -135,7 +180,7 @@
         el.button({ class: 'full', 'data-action': 'print' }, 'Imprimer le bilan / PDF'),
       ),
       shown.length
-        ? categorySections(shown)
+        ? categorySections(shown, state.statCategory)
         : el.section('Pas encore de statistiques pour cette sélection.'),
     ].flat().join('');
   }

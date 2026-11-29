@@ -1,8 +1,87 @@
-/* Design tokens: values shared by several rules. */
+/* Design tokens: every color, size, space and duration used by the other files. */
+/* Colors are light-dark(light, dark): the theme follows the device unless the page sets
+   data-theme="light" or data-theme="dark" on the root element (see js/theme.js). */
 :root {
-  --ink: #14233b;
-  --tone-good: #16966a;
-  --tone-neutral: #2474d9;
-  --tone-bad: #d34545;
-  --tone-warn: #d49a29;
+  color-scheme: light dark;
+
+  /* Surfaces and text, OKLCH: warm neutrals in light, blue-tinted neutrals in dark */
+  --c-bg: light-dark(oklch(0.965 0.014 85), oklch(0.2 0.03 258));
+  --c-surface: light-dark(oklch(0.995 0.005 85), oklch(0.26 0.035 258));
+  --c-surface-2: light-dark(oklch(0.95 0.022 85), oklch(0.31 0.04 258));
+  --c-line: light-dark(oklch(0.87 0.025 80), oklch(0.38 0.045 258));
+  --c-ink: light-dark(oklch(0.24 0.045 258), oklch(0.95 0.01 255));
+  --c-ink-2: light-dark(oklch(0.42 0.04 258), oklch(0.8 0.03 255));
+
+  /* Frame: header and navigation bar */
+  --c-frame: light-dark(oklch(0.23 0.055 258), oklch(0.15 0.03 258));
+  --c-frame-ink: oklch(0.97 0.01 255);
+  --c-frame-ink-2: oklch(0.82 0.03 255);
+  --c-frame-line: oklch(1 0 0 / 0.14);
+
+  /* Accent: selection and main action, under 10 % of the surface */
+  --c-accent: light-dark(oklch(0.76 0.16 72), oklch(0.78 0.13 200));
+  --c-accent-ink: light-dark(oklch(0.2 0.05 258), oklch(0.18 0.04 258));
+  --c-accent-hover: light-dark(oklch(0.8 0.15 75), oklch(0.84 0.12 200));
+  --c-accent-fg: light-dark(oklch(0.5 0.13 70), oklch(0.78 0.13 200));
+  --c-focus: light-dark(oklch(0.6 0.17 255), oklch(0.82 0.13 200));
+  --c-selection: light-dark(oklch(0.88 0.09 80), oklch(0.45 0.1 200));
+  --c-backdrop: oklch(0.2 0.05 258 / 0.55);
+
+  /* Result tones: tinted background, text, border, solid color for bars */
+  --tone-good-bg: light-dark(oklch(0.96 0.04 160), oklch(0.31 0.06 160));
+  --tone-good-ink: light-dark(oklch(0.36 0.09 160), oklch(0.9 0.1 160));
+  --tone-good-line: light-dark(oklch(0.84 0.07 160), oklch(0.46 0.09 160));
+  --tone-good: light-dark(oklch(0.58 0.13 160), oklch(0.7 0.14 160));
+  --tone-neutral-bg: light-dark(oklch(0.96 0.025 255), oklch(0.31 0.06 255));
+  --tone-neutral-ink: light-dark(oklch(0.38 0.1 258), oklch(0.9 0.06 255));
+  --tone-neutral-line: light-dark(oklch(0.85 0.05 255), oklch(0.46 0.09 255));
+  --tone-neutral: light-dark(oklch(0.55 0.16 258), oklch(0.7 0.14 255));
+  --tone-warn-bg: light-dark(oklch(0.97 0.05 85), oklch(0.33 0.06 80));
+  --tone-warn-ink: light-dark(oklch(0.4 0.08 70), oklch(0.92 0.09 85));
+  --tone-warn-line: light-dark(oklch(0.86 0.09 85), oklch(0.5 0.09 80));
+  --tone-warn: light-dark(oklch(0.68 0.14 75), oklch(0.78 0.14 80));
+  --tone-bad-bg: light-dark(oklch(0.96 0.03 20), oklch(0.31 0.07 25));
+  --tone-bad-ink: light-dark(oklch(0.4 0.14 25), oklch(0.92 0.07 25));
+  --tone-bad-line: light-dark(oklch(0.85 0.07 20), oklch(0.48 0.12 25));
+  --tone-bad: light-dark(oklch(0.58 0.2 25), oklch(0.68 0.18 25));
+
+  /* Type: system face, scale of ratio 1.2 */
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.44rem;
+  --fs-2xl: 1.73rem;
+
+  /* Space, radius, targets */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --r-sm: 0.375rem;
+  --r-md: 0.5rem;
+  --r-lg: 0.625rem;
+  --target: 2.75rem;
+
+  /* Elevation: ambient layer plus direct layer, tinted by the surface */
+  --shadow-1: 0 1px 2px light-dark(oklch(0.25 0.05 258 / 0.08), oklch(0 0 0 / 0.35)),
+    0 4px 14px light-dark(oklch(0.25 0.05 258 / 0.06), oklch(0 0 0 / 0.25));
+  --shadow-2: 0 2px 4px light-dark(oklch(0.25 0.05 258 / 0.12), oklch(0 0 0 / 0.4)),
+    0 16px 40px light-dark(oklch(0.25 0.05 258 / 0.22), oklch(0 0 0 / 0.5));
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

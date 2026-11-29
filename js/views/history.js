@@ -9,9 +9,9 @@
   function totals(finished) {
     const wins = finished.filter((match) => matchResult(match).outcome === 'Victoire').length;
     return el.section(
-      el.h2('📅 Historique'),
+      el.h2('Historique'),
       el.div(
-        { class: 'grid' },
+        { class: 'totals' },
         el.div({ class: 'metric' }, 'Matchs', el.strong(finished.length)),
         el.div({ class: 'metric' }, 'Victoires', el.strong(wins)),
         el.div({ class: 'metric' }, 'Défaites', el.strong(finished.length - wins)),
@@ -68,14 +68,18 @@
     const heads = CATEGORIES.map((category) => el.th(category.name));
     const rows = finished.map((match) => el.tr(
       el.td(esc(`${match.opp} ${match.date}`)),
-      el.td(matchResult(match).text),
-      CATEGORIES.map((_, category) => el.td(summaryShare(match.events, category))),
+      el.td({ 'data-label': 'Score' }, matchResult(match).text),
+      CATEGORIES.map((definition, category) => el.td(
+        { 'data-label': definition.name },
+        summaryShare(match.events, category),
+      )),
     ));
     return el.section(
       el.h2('Comparaison des matchs terminés'),
-      el.div(
-        { class: 'scroll' },
-        el.table(el.tr(el.th('Match'), el.th('Score'), heads), rows),
+      el.table(
+        { class: 'rtable' },
+        el.thead(el.tr(el.th('Match'), el.th('Score'), heads)),
+        rows,
       ),
       el.p(
         { class: 'muted' },

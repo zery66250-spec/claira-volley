@@ -14,11 +14,11 @@
   const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 
   const SCREENS = [
-    { id: 'live', label: 'Direct', icon: '🏐' },
-    { id: 'scores', label: 'Scores', icon: '🏆' },
-    { id: 'stats', label: 'Stats', icon: '📊' },
-    { id: 'history', label: 'Historique', icon: '📅' },
-    { id: 'team', label: 'Équipe', icon: '👥' },
+    { id: 'live', label: 'Direct' },
+    { id: 'scores', label: 'Scores' },
+    { id: 'stats', label: 'Stats' },
+    { id: 'history', label: 'Historique' },
+    { id: 'team', label: 'Équipe' },
   ];
 
   const DEFAULT_ROSTER = [
@@ -33,23 +33,24 @@
     ['Sanchez', '', 'Central'],
   ];
 
-  const total = { head: 'Total' };
+  const total = { head: 'Total', key: true };
   const count = (head, ...indexes) => ({ head, indexes });
   const share = (head, ...indexes) => ({ head, indexes, percent: true });
+  const key = (column) => ({ ...column, key: true });
 
   /*
-   * actions: label, tone (good, neutral, warn, bad) and icon of each result.
+   * actions: label and tone (good, neutral, warn, bad) of each result.
    * summary: indexes of the results counted in the history comparison.
    * columns: statistics table, a count or a share of the listed results.
    */
   const CATEGORIES = [
     {
       name: 'Service',
-      icon: '🎯',
+      icon: 'service',
       actions: [
-        { label: 'Safe', tone: 'neutral', icon: '🏐' },
-        { label: 'Ace', tone: 'good', icon: '🔥' },
-        { label: 'Raté', tone: 'bad', icon: '❌' },
+        { label: 'Safe', tone: 'neutral' },
+        { label: 'Ace', tone: 'good' },
+        { label: 'Raté', tone: 'bad' },
       ],
       summary: [0, 1],
       columns: [
@@ -58,19 +59,19 @@
         count('Safe', 0),
         count('Aces', 1),
         count('Ratés', 2),
-        share('% réussite', 0, 1),
+        key(share('% réussite', 0, 1)),
         share('% aces', 1),
         share('% ratés', 2),
       ],
     },
     {
       name: 'Réception',
-      icon: '🙌',
+      icon: 'reception',
       actions: [
-        { label: 'Parfaite', tone: 'good', icon: '✨' },
-        { label: 'Positive', tone: 'neutral', icon: '👍' },
-        { label: 'Négative', tone: 'warn', icon: '⚠️' },
-        { label: 'Ratée', tone: 'bad', icon: '❌' },
+        { label: 'Parfaite', tone: 'good' },
+        { label: 'Positive', tone: 'neutral' },
+        { label: 'Négative', tone: 'warn' },
+        { label: 'Ratée', tone: 'bad' },
       ],
       summary: [0, 1],
       columns: [
@@ -80,17 +81,17 @@
         count('Négatives', 2),
         count('Ratées', 3),
         share('% parfaites', 0),
-        share('% positives + parfaites', 0, 1),
+        key(share('% positives + parfaites', 0, 1)),
         share('% ratées', 3),
       ],
     },
     {
       name: 'Contre',
-      icon: '🧱',
+      icon: 'block',
       actions: [
-        { label: 'Gagnant', tone: 'good', icon: '🔥' },
-        { label: 'Positif', tone: 'neutral', icon: '👍' },
-        { label: 'Raté', tone: 'bad', icon: '❌' },
+        { label: 'Gagnant', tone: 'good' },
+        { label: 'Positif', tone: 'neutral' },
+        { label: 'Raté', tone: 'bad' },
       ],
       summary: [0],
       columns: [
@@ -98,18 +99,18 @@
         count('Gagnants', 0),
         count('Positifs', 1),
         count('Ratés', 2),
-        share('% gagnants', 0),
+        key(share('% gagnants', 0)),
         share('% gagnants + positifs', 0, 1),
         share('% ratés', 2),
       ],
     },
     {
       name: 'Attaque',
-      icon: '⚡',
+      icon: 'attack',
       actions: [
-        { label: 'Gagnante', tone: 'good', icon: '🔥' },
-        { label: 'Défendue', tone: 'neutral', icon: '🔄' },
-        { label: 'Ratée', tone: 'bad', icon: '❌' },
+        { label: 'Gagnante', tone: 'good' },
+        { label: 'Défendue', tone: 'neutral' },
+        { label: 'Ratée', tone: 'bad' },
       ],
       summary: [0],
       columns: [
@@ -117,17 +118,17 @@
         count('Gagnantes', 0),
         count('Défendues', 1),
         count('Ratées', 2),
-        share('% gagnantes', 0),
+        key(share('% gagnantes', 0)),
         share('% ratées', 2),
       ],
     },
     {
       name: 'Défense',
-      icon: '🛡️',
+      icon: 'defense',
       actions: [
-        { label: 'Parfaite', tone: 'good', icon: '✨' },
-        { label: 'Réussie', tone: 'neutral', icon: '👍' },
-        { label: 'Ratée', tone: 'bad', icon: '❌' },
+        { label: 'Parfaite', tone: 'good' },
+        { label: 'Réussie', tone: 'neutral' },
+        { label: 'Ratée', tone: 'bad' },
       ],
       summary: [0, 1],
       columns: [
@@ -135,7 +136,7 @@
         count('Parfaites', 0),
         count('Réussies', 1),
         count('Ratées', 2),
-        share('% réussite', 0, 1),
+        key(share('% réussite', 0, 1)),
         share('% ratées', 2),
       ],
     },
@@ -147,6 +148,8 @@
       + 'deux points d’écart.',
     scoresIncomplete: 'Renseigne les scores jusqu’à trois sets gagnés.',
     storageUnavailable: 'Stockage indisponible : exporte une sauvegarde avant de fermer.',
+    themeNotKept: 'Ce choix d’apparence ne peut pas être gardé : '
+      + 'la page reprendra le réglage de l’appareil au prochain chargement.',
   };
 
   /*

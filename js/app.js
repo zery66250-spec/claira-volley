@@ -18,6 +18,7 @@
     page: 'live',
     player: undefined,
     category: 0,
+    statCategory: 0,
     set: 1,
     selected: 'all',
     saved: true,
@@ -193,6 +194,15 @@
     },
     pickCategory: ({ index }) => {
       state.category = Number(index);
+      render();
+    },
+    setTheme: ({ id }) => {
+      if (!Volley.theme.choose(id))
+        notify(MESSAGES.themeNotKept);
+      render();
+    },
+    pickStatCategory: ({ index }) => {
+      state.statCategory = Number(index);
       render();
     },
     act: ({ index }) => {
