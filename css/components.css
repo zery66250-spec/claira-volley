@@ -330,8 +330,9 @@ dialog.confirm p {
   min-height: 2.75rem;
   margin-right: var(--s-3);
   padding: 0 var(--s-3);
-  border: 2px solid var(--tone-solid);
   border-radius: 999px;
+  background: var(--tone-solid);
+  color: var(--tone-on);
   font-size: var(--fs-lg);
   font-weight: 700;
 }
@@ -341,12 +342,13 @@ dialog.confirm p {
 }
 
 @media (hover: hover) {
-  .result button:hover:not(:disabled) {
+  .result .plus:hover:not(:disabled) {
     background: oklch(1 0 0 / 0.2);
   }
 
   .result .minus:hover:not(:disabled) {
-    border-color: var(--tone-solid);
+    background: var(--tone-solid);
+    filter: brightness(1.1);
   }
 }
 
