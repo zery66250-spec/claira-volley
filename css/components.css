@@ -254,59 +254,106 @@ dialog.confirm p {
   gap: var(--s-1);
   padding: var(--s-2) 2px;
   min-height: 3.75rem;
-  font-size: var(--fs-xs);
+  font-size: 0.6875rem;
+  overflow-wrap: normal;
 }
 
 .actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: var(--s-2);
 }
 
+/* Result buttons: tinted body, thick bottom edge that sinks when pressed, +1 chip */
 .actions button {
   flex-wrap: wrap;
   justify-content: space-between;
-  min-height: 5rem;
-  padding: var(--s-3);
+  min-height: 4rem;
+  padding: var(--s-2) var(--s-3) var(--s-2) var(--s-4);
+  border: 2px solid var(--tone-line);
+  border-bottom-width: 5px;
   border-radius: var(--r-lg);
+  background: var(--tone-bg);
+  color: var(--tone-ink);
   text-align: left;
+}
+
+.actions button:active {
+  transform: translateY(2px);
+  border-bottom-width: 3px;
+}
+
+@media (hover: hover) {
+  .actions button:hover:not(:disabled) {
+    background: var(--tone-bg);
+    border-color: var(--tone-line);
+    filter: brightness(1.12);
+  }
 }
 
 .actionname {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
+  gap: var(--s-3);
+  font-size: var(--fs-lg);
+  font-weight: 700;
 }
 
-.actions b {
-  font-size: var(--fs-2xl);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  white-space: nowrap;
+.tap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.tap small {
+  color: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.tap i {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 var(--s-3);
+  border-radius: 999px;
+  background: var(--tone-solid);
+  color: var(--tone-on);
+  font-size: var(--fs-lg);
+  font-style: normal;
+  font-weight: 700;
 }
 
 .actions .good {
-  background: var(--tone-good-bg);
-  border-color: var(--tone-good-line);
-  color: var(--tone-good-ink);
+  --tone-bg: var(--tone-good-bg);
+  --tone-line: var(--tone-good-line);
+  --tone-ink: var(--tone-good-ink);
+  --tone-solid: var(--tone-good);
+  --tone-on: var(--tone-good-on);
 }
 
 .actions .neutral {
-  background: var(--tone-neutral-bg);
-  border-color: var(--tone-neutral-line);
-  color: var(--tone-neutral-ink);
+  --tone-bg: var(--tone-neutral-bg);
+  --tone-line: var(--tone-neutral-line);
+  --tone-ink: var(--tone-neutral-ink);
+  --tone-solid: var(--tone-neutral);
+  --tone-on: var(--tone-neutral-on);
 }
 
 .actions .warn {
-  background: var(--tone-warn-bg);
-  border-color: var(--tone-warn-line);
-  color: var(--tone-warn-ink);
+  --tone-bg: var(--tone-warn-bg);
+  --tone-line: var(--tone-warn-line);
+  --tone-ink: var(--tone-warn-ink);
+  --tone-solid: var(--tone-warn);
+  --tone-on: var(--tone-warn-on);
 }
 
 .actions .bad {
-  background: var(--tone-bad-bg);
-  border-color: var(--tone-bad-line);
-  color: var(--tone-bad-ink);
+  --tone-bg: var(--tone-bad-bg);
+  --tone-line: var(--tone-bad-line);
+  --tone-ink: var(--tone-bad-ink);
+  --tone-solid: var(--tone-bad);
+  --tone-on: var(--tone-bad-on);
 }
 
 .score {

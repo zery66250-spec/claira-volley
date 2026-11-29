@@ -76,7 +76,11 @@
       return el.button(
         { class: action.tone, 'data-action': 'act', 'data-index': rank },
         el.span({ class: 'actionname' }, icon(action.tone), el.span(action.label)),
-        el.b(`${taps} +`),
+        el.span(
+          { class: 'tap' },
+          el.small(`${taps} saisie${taps > 1 ? 's' : ''}`),
+          el.i({ 'aria-hidden': 'true' }, '+1'),
+        ),
       );
     });
     return el.div({ class: 'actions', role: 'group', 'aria-label': 'Résultat' }, buttons);
@@ -121,6 +125,7 @@
         { class: 'player-title' },
         `${esc(player?.n)} · ${CATEGORIES[state.category].name}`,
       ),
+      el.p({ class: 'muted' }, 'Touchez un résultat pour l’ajouter.'),
       actionButtons(match, state),
       el.button(
         { class: 'full', 'data-action': 'undo', disabled: !last },

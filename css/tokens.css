@@ -45,6 +45,12 @@
   --tone-bad-line: light-dark(oklch(0.85 0.07 20), oklch(0.48 0.12 25));
   --tone-bad: light-dark(oklch(0.58 0.2 25), oklch(0.68 0.18 25));
 
+  /* Text on a solid tone color */
+  --tone-good-on: light-dark(oklch(0.99 0 0), oklch(0.18 0.03 258));
+  --tone-neutral-on: light-dark(oklch(0.99 0 0), oklch(0.18 0.03 258));
+  --tone-warn-on: oklch(0.2 0.04 70);
+  --tone-bad-on: light-dark(oklch(0.99 0 0), oklch(0.18 0.03 258));
+
   /* Type: system face, scale of ratio 1.2 */
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --fs-xs: 0.75rem;
