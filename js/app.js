@@ -95,7 +95,12 @@
     renderNotices();
   }
 
-  function render() {
+  /**
+   * @brief Draws every part of the page and brings the address in line with the state.
+   *
+   * @param replace - true when the entry is already in the history (start, Back)
+   */
+  function render(replace = false) {
     const selector = focusSelector();
     if (state.page === 'live')
       syncPlayer();
@@ -103,12 +108,13 @@
     byId('theme').innerHTML = Volley.views.themeToggle();
     byId('view').innerHTML = Volley.views[state.page](state);
     renderNotices();
+    Volley.router.sync(state, replace);
     restoreFocus(selector);
   }
 
-  function update() {
+  function update(replace = false) {
     persist();
-    render();
+    render(replace);
   }
 
   function newMatch() {
@@ -321,6 +327,11 @@
     input.value = '';
   }
 
+  const applyAddress = () => Object.assign(
+    state,
+    Volley.router.decode(window.location.hash, state.db),
+  );
+
   function start() {
     const { db, warnings } = load();
     state.db = db;
@@ -329,7 +340,12 @@
     document.addEventListener('click', (event) => dispatch(event, 'action'));
     document.addEventListener('change', (event) => dispatch(event, 'change'));
     byId('import').addEventListener('change', importBackup);
-    update();
+    window.addEventListener('popstate', () => {
+      applyAddress();
+      render(true);
+    });
+    applyAddress();
+    update(true);
   }
 
   document.addEventListener('DOMContentLoaded', start);

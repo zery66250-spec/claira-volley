@@ -53,10 +53,11 @@ Les pourcentages de l'équipe se calculent sur le total des actions de l'équipe
 La page `index.html` charge des feuilles de style et des scripts classiques du dossier du projet, ainsi que l'icône `favicon.svg`. Il n'y a aucune dépendance, aucune ressource distante et aucune étape de construction.
 
 - `css/` : `tokens.css` (couleurs claires et sombres, tailles, espacements), `base.css` (page, texte, champs), `components.css` (boutons, navigation, cartes, tableaux, dialogue), `views.css` (écran des statistiques), `print.css` (impression).
-- `js/` : `config.js` (règles du score, écrans, catégories, effectif par défaut, messages), `theme.js` (apparence claire ou sombre), `util.js` (échappement HTML, identifiants, dates), `icons.js` (icônes), `domain.js` (logique des matchs et des statistiques, sans accès à la page), `storage.js` (stockage local, exports), `backup.js` (lecture et contrôle d'une sauvegarde), `dialogs.js` (confirmations), `app.js` (état, actions de l'utilisateur, affichage).
+- `js/` : `config.js` (règles du score, écrans, catégories, effectif par défaut, messages), `theme.js` (apparence claire ou sombre), `util.js` (échappement HTML, identifiants, dates), `icons.js` (icônes), `domain.js` (logique des matchs et des statistiques, sans accès à la page), `storage.js` (stockage local, exports), `backup.js` (lecture et contrôle d'une sauvegarde), `dialogs.js` (confirmations), `router.js` (adresse de la page), `app.js` (état, actions de l'utilisateur, affichage).
 - `js/views/` : un fichier par écran (`live`, `scores`, `stats`, `history`, `team`) et la barre de navigation (`nav`). Chaque vue produit le HTML de son écran, redessiné à chaque action.
 - L'état complet (effectif, matchs, actions, scores) est un objet unique, enregistré dans le stockage local à chaque modification.
 - Chaque match conserve sa propre copie de l'effectif et la liste de ses actions, repérées par joueur, set, catégorie et résultat.
+- L'écran affiché, la catégorie de statistiques et le match choisi sont écrits dans l'adresse (par exemple `#stats?category=2&match=<identifiant>`) : Retour, rechargement et lien collé retrouvent le même écran. Seuls des identifiants y figurent, jamais un nom ; un match absent de l'appareil retombe sur la saison.
 - Les boutons et champs portent des attributs `data-action` ou `data-change`, lus par deux écouteurs uniques : aucun gestionnaire n'est écrit dans le balisage.
 
 ## Lancement
