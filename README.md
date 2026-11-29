@@ -6,8 +6,6 @@ Elle fonctionne sans serveur ni compte : tout tourne dans le navigateur et les d
 
 Application en ligne : [zery66250-spec.github.io/claira-volley](https://zery66250-spec.github.io/claira-volley/)
 
-Dépôt : [github.com/zery66250-spec/claira-volley](https://github.com/zery66250-spec/claira-volley)
-
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
