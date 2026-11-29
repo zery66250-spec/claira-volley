@@ -6,7 +6,7 @@
 (function (Volley) {
   const { SET_COUNT, MESSAGES, CONFIRMATIONS } = Volley.config;
   const { el, esc, byId, uid, today } = Volley.util;
-  const { findMatch, matchResult, checkScores, lastIndexOfAction } = Volley.domain;
+  const { findMatch, matchResult, checkScores } = Volley.domain;
   const { load, save, exportBackup, exportCsv } = Volley.storage;
   const { readBackupFile } = Volley.backup;
   const { ask } = Volley.dialogs;
@@ -220,17 +220,6 @@
         c: state.category,
         a: Number(index),
       });
-      update();
-    },
-    unact: ({ index }) => {
-      const match = currentMatch();
-      if (!match || match.done)
-        return;
-      const key = { p: state.player, s: state.set, c: state.category, a: Number(index) };
-      const rank = lastIndexOfAction(match.events, key);
-      if (rank < 0)
-        return;
-      match.events.splice(rank, 1);
       update();
     },
     undo: () => {

@@ -288,54 +288,36 @@ dialog.confirm p {
   gap: var(--s-2);
 }
 
-/* Result: one tinted block with two zones, a wide one that adds 1 and a narrow one that
-   removes 1. The thick bottom edge sinks when either zone is pressed. */
-.result {
+/* Result buttons: tinted body, thick bottom edge that sinks when pressed, +1 pill. The
+   label, the total and the pill always stay on one line; a small screen tightens them. */
+.actions {
+  container-type: inline-size;
+}
+
+.actions button {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 4rem;
+  padding: var(--s-2) var(--s-3) var(--s-2) var(--s-4);
   border: 2px solid var(--tone-line);
   border-bottom-width: 5px;
   border-radius: var(--r-lg);
   background: var(--tone-bg);
   color: var(--tone-ink);
-  overflow: hidden;
+  text-align: left;
 }
 
-.result:active {
+.actions button:active {
   transform: translateY(2px);
   border-bottom-width: 3px;
 }
 
-.result button {
-  min-height: 4rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-}
-
-.result .plus {
-  flex: 1 1 11rem;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  min-width: 0;
-  padding: var(--s-2) var(--s-3) var(--s-2) var(--s-4);
-  text-align: left;
-}
-
-.result .minus {
-  flex: 0 0 5.5rem;
-  padding: 0;
-  border-left: 2px solid var(--tone-line);
-}
-
-.result .minus:disabled {
-  opacity: 0.4;
-}
-
 @media (hover: hover) {
-  .result button:hover:not(:disabled) {
-    background: oklch(1 0 0 / 0.2);
+  .actions button:hover:not(:disabled) {
+    background: var(--tone-bg);
+    border-color: var(--tone-line);
+    filter: brightness(1.12);
   }
 }
 
@@ -343,24 +325,43 @@ dialog.confirm p {
   display: flex;
   align-items: center;
   gap: var(--s-3);
+  min-width: 0;
+  margin-right: auto;
   font-size: var(--fs-lg);
   font-weight: 700;
 }
 
-.tap {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
+.actionname span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.tap small {
+.actions small {
+  flex: none;
   color: inherit;
   font-size: var(--fs-xs);
   font-weight: 600;
 }
 
-/* The +1 and -1 pills are the same drawing; each one only shows its whole zone */
+@container (max-width: 20rem) {
+  .actions button,
+  .actionname {
+    gap: var(--s-2);
+  }
+
+  .actionname {
+    font-size: var(--fs-md);
+  }
+
+  .pill {
+    min-width: 3rem;
+    padding: 0 var(--s-2);
+  }
+}
+
+/* The +1 pill of a result button */
 .pill {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

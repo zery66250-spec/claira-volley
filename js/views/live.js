@@ -56,27 +56,11 @@
         && event.s === state.set
         && event.c === state.category
         && event.a === rank).length;
-      return el.div(
-        { class: `result ${action.tone}` },
-        el.button(
-          { class: 'plus', 'data-action': 'act', 'data-index': rank },
-          el.span({ class: 'actionname' }, icon(action.tone), el.span(action.label)),
-          el.span(
-            { class: 'tap' },
-            el.small(`Total : ${taps}`),
-            el.i({ class: 'pill', 'aria-hidden': 'true' }, '+1'),
-          ),
-        ),
-        el.button(
-          {
-            class: 'minus',
-            'aria-label': `Retirer une saisie : ${action.label}`,
-            'data-action': 'unact',
-            'data-index': rank,
-            disabled: taps === 0,
-          },
-          el.span({ class: 'pill', 'aria-hidden': 'true' }, '−1'),
-        ),
+      return el.button(
+        { class: action.tone, 'data-action': 'act', 'data-index': rank },
+        el.span({ class: 'actionname' }, icon(action.tone), el.span(action.label)),
+        el.small(`Total : ${taps}`),
+        el.i({ class: 'pill', 'aria-hidden': 'true' }, '+1'),
       );
     });
     return el.div({ class: 'actions', role: 'group', 'aria-label': 'Résultat' }, buttons);
