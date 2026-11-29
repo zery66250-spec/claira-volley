@@ -4,6 +4,8 @@ Application web de saisie et de statistiques de matchs de volley-ball, conçue p
 
 Elle fonctionne sans serveur ni compte : tout tourne dans le navigateur et les données restent sur l'appareil.
 
+Dépôt : [github.com/zery66250-spec/claira-volley](https://github.com/zery66250-spec/claira-volley)
+
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
@@ -59,7 +61,7 @@ La page `index.html` charge des feuilles de style et des scripts classiques du d
 
 ## Lancement
 
-1. Récupérer le dépôt (`git clone`).
+1. Récupérer le dépôt : `git clone https://github.com/zery66250-spec/claira-volley.git`.
 2. Ouvrir `index.html` dans un navigateur récent (Chrome, Firefox, Safari, Edge), sur ordinateur ou téléphone.
 
 Pour servir la page sur le réseau local, par exemple pour l'ouvrir depuis un téléphone, lancer `python3 -m http.server 8000` dans le dossier du projet, puis ouvrir `http://<adresse-de-l-ordinateur>:8000` sur l'appareil.
