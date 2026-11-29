@@ -66,8 +66,9 @@ Pour servir la page sur le réseau local, par exemple pour l'ouvrir depuis un t�
 
 ## Usage de l'IA
 
-Un assistant IA (Claude Code) intervient dans la revue, la refactorisation et la rédaction de la documentation du projet. Chaque modification est relue et validée par un contributeur humain. L'application elle-même ne contient aucun composant d'IA.
+Claude Code (Anthropic) a servi à restructurer le code en fichiers séparés, concevoir l'interface (écrans, thèmes clair et sombre, accessibilité) et rédiger la documentation. Chaque modification a été relue et validée par un contributeur humain. L'application elle-même ne contient aucun composant d'IA.
 
 ## Contributeurs
 
-La liste des contributeurs humains reste à confirmer par les intéressés avant publication.
+- Louis Cagnion
+- zery66250-spec (compte GitHub, propriétaire du dépôt)
