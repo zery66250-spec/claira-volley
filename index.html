@@ -9,6 +9,18 @@
     name="description"
     content="Saisie en direct et statistiques de matchs de volley-ball, sur téléphone."
   >
+  <script>
+    {
+      let dark = false;
+      try {
+        dark = localStorage.getItem('claira-volley-theme') === 'dark';
+      } catch (error) {
+        dark = false;
+      }
+      if (dark)
+        document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">

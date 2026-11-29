@@ -44,7 +44,7 @@ Les pourcentages de l'équipe se calculent sur le total des actions de l'équipe
 
 - Les données sont enregistrées dans le stockage local du navigateur (clé `claira-volley-v1`), sur l'appareil uniquement. Aucune donnée n'est envoyée sur un réseau.
 - Si le stockage est indisponible, un bandeau invite à exporter une sauvegarde avant de fermer la page.
-- Le choix d'apparence est gardé dans une clé à part (`claira-volley-theme`), hors des sauvegardes.
+- Le choix d'apparence est gardé dans une clé à part (`claira-volley-theme`), hors des sauvegardes. Un court script en ligne du `<head>` de `index.html` lit cette clé avant le premier affichage, pour que le thème sombre ne laisse pas passer une image claire ; c'est le seul script en ligne, les autres sont externes avec `defer`.
 - **Sauvegarde JSON** (`claira-sauvegarde.json`) : contient tous les joueurs et tous les matchs. Elle permet de transférer les données vers un autre appareil ; la restauration remplace les données actuelles, après confirmation.
 - **Export CSV** (`claira-actions.csv`) : une ligne par action, colonnes Date, Adversaire, Set, Joueur, Numéro, Catégorie, Résultat. Séparateur point-virgule, encodage UTF-8 avec BOM pour une ouverture directe dans un tableur. Un texte qui commence par `=`, `+`, `-` ou `@` (nom d'adversaire ou de joueur) est précédé d'une apostrophe : le tableur l'affiche au lieu de le calculer comme une formule.
 
