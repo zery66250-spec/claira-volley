@@ -64,7 +64,7 @@
           el.span(
             { class: 'tap' },
             el.small(`Total : ${taps}`),
-            el.i({ 'aria-hidden': 'true' }, '+1'),
+            el.i({ class: 'pill', 'aria-hidden': 'true' }, '+1'),
           ),
         ),
         el.button(
@@ -75,7 +75,7 @@
             'data-index': rank,
             disabled: taps === 0,
           },
-          '−1',
+          el.span({ class: 'pill', 'aria-hidden': 'true' }, '−1'),
         ),
       );
     });
