@@ -14,6 +14,7 @@
     'Résultat',
   ];
   const UTF8_BOM = String.fromCharCode(0xfeff);
+  const FORMULA_START = /^[=+\-@]/;
 
   function readRaw() {
     try {
@@ -117,6 +118,20 @@
     download('claira-sauvegarde.json', JSON.stringify(db, null, 2), 'application/json');
   }
 
+  /**
+   * @brief Writes one quoted CSV cell, safe to open in a spreadsheet (CWE-1236).
+   *
+   * Example: "=1+1" -> "'=1+1" (shown as text, not computed); "Jack" -> "Jack"
+   *
+   * @param value - cell value; only a text starting with = + - or @ gets an apostrophe
+   * @returns quoted cell
+   */
+  function csvCell(value) {
+    const text = String(value ?? '');
+    const safe = typeof value === 'string' && FORMULA_START.test(text) ? `'${text}` : text;
+    return `"${safe.replace(/"/g, '""')}"`;
+  }
+
   function csvLines(db) {
     const rows = [CSV_HEADER];
     for (const match of db.matches)
@@ -133,9 +148,7 @@
           category.actions[event.a]?.label,
         ]);
       }
-    return rows.map((row) => row
-      .map((value) => `"${String(value ?? '').replace(/"/g, '""')}"`)
-      .join(';'));
+    return rows.map((row) => row.map(csvCell).join(';'));
   }
 
   function exportCsv(db) {

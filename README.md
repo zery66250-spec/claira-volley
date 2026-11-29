@@ -46,7 +46,7 @@ Les pourcentages de l'équipe se calculent sur le total des actions de l'équipe
 - Si le stockage est indisponible, un bandeau invite à exporter une sauvegarde avant de fermer la page.
 - Le choix d'apparence est gardé dans une clé à part (`claira-volley-theme`), hors des sauvegardes.
 - **Sauvegarde JSON** (`claira-sauvegarde.json`) : contient tous les joueurs et tous les matchs. Elle permet de transférer les données vers un autre appareil ; la restauration remplace les données actuelles, après confirmation.
-- **Export CSV** (`claira-actions.csv`) : une ligne par action, colonnes Date, Adversaire, Set, Joueur, Numéro, Catégorie, Résultat. Séparateur point-virgule, encodage UTF-8 avec BOM pour une ouverture directe dans un tableur.
+- **Export CSV** (`claira-actions.csv`) : une ligne par action, colonnes Date, Adversaire, Set, Joueur, Numéro, Catégorie, Résultat. Séparateur point-virgule, encodage UTF-8 avec BOM pour une ouverture directe dans un tableur. Un texte qui commence par `=`, `+`, `-` ou `@` (nom d'adversaire ou de joueur) est précédé d'une apostrophe : le tableur l'affiche au lieu de le calculer comme une formule.
 
 ## Architecture
 
