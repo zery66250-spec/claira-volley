@@ -551,9 +551,66 @@ td input {
   border-radius: 50%;
 }
 
-/* Appearance choice: three buttons side by side */
-.themebar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-2);
+/* Light/dark switch in the header: a pill, the thumb sits under the active icon */
+#theme {
+  margin-left: auto;
+}
+
+.themetoggle {
+  position: relative;
+  flex: none;
+  width: 4.25rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--c-frame-line);
+  border-radius: 999px;
+  background: var(--c-frame-line);
+  color: var(--c-frame-ink-2);
+}
+
+.themetrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 0.6rem;
+  pointer-events: none;
+}
+
+.themetoggle .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.themethumb {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+.themetoggle[aria-checked="false"] .icon-sun,
+.themetoggle[aria-checked="true"] .icon-moon {
+  color: var(--c-accent-ink);
+}
+
+.themetoggle[aria-checked="true"] .themethumb {
+  transform: translateX(1.55rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .themethumb {
+    transition: transform var(--t-fast) var(--ease-out);
+  }
+}
+
+@media (hover: hover) {
+  .themetoggle:hover:not(:disabled) {
+    background: var(--c-frame-line);
+    border-color: var(--c-frame-ink-2);
+  }
 }

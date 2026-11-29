@@ -1,7 +1,6 @@
 /* Print: hide the chrome, flatten cards, keep colors, compact statistics tables. */
 @media print {
   :root,
-  :root[data-theme="light"],
   :root[data-theme="dark"] {
     color-scheme: light;
   }

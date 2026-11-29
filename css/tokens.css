@@ -1,8 +1,8 @@
 /* Design tokens: every color, size, space and duration used by the other files. */
-/* Colors are light-dark(light, dark): the theme follows the device unless the page sets
-   data-theme="light" or data-theme="dark" on the root element (see js/theme.js). */
+/* Colors are light-dark(light, dark): light by default, dark when js/theme.js sets
+   data-theme="dark" on the root element. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Surfaces and text, OKLCH: warm neutrals in light, blue-tinted neutrals in dark */
   --c-bg: light-dark(oklch(0.965 0.014 85), oklch(0.2 0.03 258));
@@ -82,10 +82,6 @@
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast: 150ms;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
 }
 
 :root[data-theme="dark"] {

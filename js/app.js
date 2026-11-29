@@ -98,6 +98,7 @@
     if (state.page === 'live')
       syncPlayer();
     byId('nav').innerHTML = Volley.views.nav(state);
+    byId('theme').innerHTML = Volley.views.themeToggle();
     byId('view').innerHTML = Volley.views[state.page](state);
     renderNotices();
     restoreFocus(selector);
@@ -196,8 +197,8 @@
       state.category = Number(index);
       render();
     },
-    setTheme: ({ id }) => {
-      if (!Volley.theme.choose(id))
+    toggleTheme: () => {
+      if (!Volley.theme.choose(Volley.theme.read() === 'dark' ? 'light' : 'dark'))
         notify(MESSAGES.themeNotKept);
       render();
     },

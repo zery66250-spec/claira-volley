@@ -56,8 +56,8 @@ header .brand {
   margin: 0 auto;
 }
 
-header .brand > div:last-child {
-  flex: 1 1 10rem;
+header .brand > div:nth-child(2) {
+  flex: 1 1 8rem;
   min-width: 0;
 }
 

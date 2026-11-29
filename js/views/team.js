@@ -1,5 +1,5 @@
 /**
- * Team screen: roster editing, backup and restore, CSV export, appearance.
+ * Team screen: roster editing, backup and restore, CSV export.
  */
 (function (Volley) {
   const { el } = Volley.util;
@@ -36,22 +36,6 @@
     );
   }
 
-  function themePicker() {
-    const current = Volley.theme.read();
-    return el.div(
-      { class: 'themebar', role: 'group', 'aria-label': 'Apparence' },
-      Volley.theme.THEMES.map((theme) => el.button(
-        {
-          class: theme.id === current ? 'active' : '',
-          'aria-pressed': String(theme.id === current),
-          'data-action': 'setTheme',
-          'data-id': theme.id,
-        },
-        theme.label,
-      )),
-    );
-  }
-
   /**
    * @brief Renders the team screen.
    *
@@ -83,14 +67,6 @@
         el.p(
           { class: 'muted' },
           'La sauvegarde JSON permet de transférer les données vers un autre appareil.',
-        ),
-      ),
-      el.section(
-        el.h2('Apparence'),
-        themePicker(),
-        el.p(
-          { class: 'muted' },
-          '« Automatique » suit le réglage clair ou sombre de l’appareil.',
         ),
       ),
     ].flat().join('');
