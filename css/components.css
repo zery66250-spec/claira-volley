@@ -241,6 +241,7 @@ dialog.confirm p {
 .sets button {
   flex: 1;
   min-width: var(--target);
+  padding-inline: var(--s-1);
   border: 0;
   background: transparent;
 }
@@ -249,14 +250,26 @@ dialog.confirm p {
   background: var(--c-accent);
 }
 
+/* Player cards: as wide as their text, sharing the rows. Number and name stay on one line;
+   only a name wider than the screen ends with an ellipsis. */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(6.5rem, 100%), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--s-2);
 }
 
 .grid button {
+  flex: 1 1 auto;
+  min-width: 5rem;
+  max-width: 100%;
   min-height: 3rem;
+}
+
+.grid button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .categorybar {

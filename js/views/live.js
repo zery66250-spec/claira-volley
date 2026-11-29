@@ -42,7 +42,7 @@
         'data-action': 'pickPlayer',
         'data-id': player.id,
       },
-      `${player.num ? `#${esc(player.num)} ` : ''}${esc(player.n)}`,
+      el.span(`${player.num ? `#${esc(player.num)} ` : ''}${esc(player.n)}`),
     ));
     return el.div(
       { class: 'grid', role: 'group', 'aria-labelledby': 'players-label' },
